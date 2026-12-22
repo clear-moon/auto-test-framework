@@ -1,0 +1,22 @@
+[
+  {"query": "@apps/api/tests/biz/demo/testcases/条目/test_list_filter.py 跑一下", "should_trigger": true},
+  {"query": "帮我测一下 demo 条目列表的状态筛选，现在还没有 spec", "should_trigger": true},
+  {"query": "demo 的登录用例刚才挂了，重跑一遍失败的那些", "should_trigger": true},
+  {"query": "用 test 环境把 demo 的 records-search spec 跑一下，我要看结果", "should_trigger": true},
+  {"query": "最近一次 UI 报告在哪儿，我想看看刚才那批用例的结果", "should_trigger": true},
+  {"query": "帮我把这批 API 用例重跑一下，只跑上次失败的", "should_trigger": true},
+  {"query": "有头模式跑一下 demo 登录 spec，我盯着看", "should_trigger": true},
+  {"query": "把 demo 的列表导出用例执行一下，local 环境", "should_trigger": true},
+  {"query": "刚才那批 UI 用例失败了，帮我深入排查下根因，先别改代码", "should_trigger": true},
+  {"query": "这个库好像没覆盖到，帮我确认一下有没有对应的 spec 能跑", "should_trigger": true},
+  {"query": "帮我给 demo 条目列表页补一个筛选功能的 Playwright spec", "should_trigger": false},
+  {"query": "把这个列表页的筛选功能按通用用例补到脑图里", "should_trigger": false},
+  {"query": "看看 apps/api 里 test_ 开头的文件都有哪些", "should_trigger": false},
+  {"query": "解释一下 pytest 的 --lf 参数是干嘛的", "should_trigger": false},
+  {"query": "把这条失败用例的断言改一下，期望值应该是 19", "should_trigger": false},
+  {"query": "查一下数据库里这条记录的状态字段是什么值", "should_trigger": false},
+  {"query": "帮我提一个缺陷单，标题按规范来", "should_trigger": false},
+  {"query": "从接口文档导出一份 OpenAPI JSON 放到 maker 目录", "should_trigger": false},
+  {"query": "帮我看看这个测试文件的实现逻辑，逐段解释一下", "should_trigger": false},
+  {"query": "把 .artifacts 下上次跑测的产物清一下，太占空间了", "should_trigger": false}
+]

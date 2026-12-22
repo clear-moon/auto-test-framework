@@ -1,0 +1,4 @@
+# Demo 业务线全局配置（框架按约定要求存在该文件）。
+demo:
+  feature_flags:
+    export_enabled: true

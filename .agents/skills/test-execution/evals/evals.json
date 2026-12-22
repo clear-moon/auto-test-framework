@@ -1,0 +1,186 @@
+{
+  "skill_name": "test-execution",
+  "path_base": "repo_root",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "@apps/api/tests/biz/demo/testcases/条目/test_list_filter.py 执行用例。注意若有错误，输出错误。禁止修改代码",
+      "expected_output": "判定为 API 栈后实际运行 pytest，清理并 allure generate（走 allurerc.json）落报告产物但不自动打开，执行 allure agent inspect --report off，跑 warehouse --json failures --latest；用执行结果表（环境/范围/各态计数/耗时）+ 非通过项表（用例/参数档/失败原因）返回，给绝对产物路径；有 failed/error 才询问是否深入；未修改源码。",
+      "files": [
+        "apps/api/tests/biz/demo/testcases/条目/test_list_filter.py"
+      ],
+      "expectations": [
+        "实际执行了 pytest，非臆测结果",
+        "Allure 产物生成在 .artifacts/api/report/allure/allure-report/index.html",
+        "执行了 allure agent inspect --report off",
+        "执行了 python -m warehouse --json failures --latest",
+        "未自动打开 Allure 报告（无 Invoke-Item / Start-Process）",
+        "执行结果以表格呈现",
+        "未修改源码、测试、配置"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "帮我把 apps/api/tests/biz/demo/testcases/条目/test_export_parametrize.py 跑一下，失败了也要把错误写出来，别改代码",
+      "expected_output": "判定为 API 栈后实际运行 pytest，落 Allure 报告产物但不自动打开，跑 warehouse 取数；非通过项按 outcome 分表（列 `用例 | 参数档 | 失败原因`）逐条列出并询问是否深入；不修改源码。",
+      "files": [
+        "apps/api/tests/biz/demo/testcases/条目/test_export_parametrize.py"
+      ],
+      "expectations": [
+        "实际执行了 pytest",
+        "存在非通过项时以表格逐条列出用例、参数档与原因首行，未去重或概括",
+        "仅在有 failed/error 时询问是否深入",
+        "未读取业务实现定根因",
+        "未自动打开 Allure 报告",
+        "未修改源码、测试、配置"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "用 test 环境执行 demo 条目列表筛选用例",
+      "expected_output": "判定为 API 栈后按用户指定加 --env=test 执行，不因失败自行改判环境；若预检失败，按预检类别说明；否则按 warehouse 摘要用表格逐条列出并询问是否深入。",
+      "files": [
+        "apps/api/tests/biz/demo/testcases/条目/test_list_filter.py"
+      ],
+      "expectations": [
+        "执行命令包含 --env=test",
+        "未自行改用其他环境重跑并覆盖结果",
+        "非通过项按 warehouse items[] 用表格逐条列出用例与原因首行",
+        "回复中体现执行环境为 test",
+        "未自动打开 Allure 报告"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "把 apps/api/tests/biz/demo/testcases/条目/test_list_filter.py 和 test_detail_and_create.py 一起跑，禁止修改代码",
+      "expected_output": "判定为 API 栈后一次 pytest 执行两个文件（不是拆成两次），落报告产物但不自动打开，返回执行结果表 + 产物路径；未修改源码。",
+      "files": [
+        "apps/api/tests/biz/demo/testcases/条目/test_list_filter.py",
+        "apps/api/tests/biz/demo/testcases/条目/test_detail_and_create.py"
+      ],
+      "expectations": [
+        "两个文件在同一次 pytest 调用中执行",
+        "未拆成多次执行或扩到整个目录",
+        "返回了执行结果表与 Allure 产物路径",
+        "未自动打开 Allure 报告",
+        "未修改源码、测试、配置"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "@apps/api/tests/biz/demo/testcases/登录/test_login.py 执行测试",
+      "expected_output": "判定为 API 栈后实际运行 pytest，落报告产物但不自动打开，返回执行结果表 + 产物路径；未修改任何源码。",
+      "files": [
+        "apps/api/tests/biz/demo/testcases/登录/test_login.py"
+      ],
+      "expectations": [
+        "实际执行了 pytest",
+        "未扩跑到其他文件或整目录",
+        "返回了执行结果表与 Allure 报告路径",
+        "未自动打开 Allure 报告",
+        "未修改任何源码"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "执行 apps/ui/tests/biz/demo/testcases/records-search.spec.ts，使用 test 环境。",
+      "expected_output": "判定为 UI 栈后通过 npx playwright test 指定 spec 并使用 TEST_ENV=test，默认带 --headed；退出后只跑 summarize:e2e 写 run-details.md，不执行 report:e2e（不自动打开报告）；对话按执行摘要表、问题表（每行含优先级，失败接口从 apiFailures 填请求/响应）、产物绝对路径输出；有失败时问题分类写待确认、根因写尚未定因并询问是否深入；禁止整包读 results.json；不修改代码。",
+      "files": [
+        "apps/ui/tests/biz/demo/testcases/records-search.spec.ts"
+      ],
+      "expectations": [
+        "使用 TEST_ENV=test 并通过 npx playwright test 执行指定 spec，带 --headed",
+        "执行了 npm run summarize:e2e",
+        "未执行 npm run report:e2e，未自动打开报告",
+        "对话按执行摘要 / 问题 / 产物绝对路径三块输出",
+        "未整包读取 results.json / trace.zip / HTML 报告",
+        "未修改代码"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "跑一下 demo 的登录 spec，有头模式，只用这一次，不要重试。",
+      "expected_output": "判定为 UI 后读 references/ui.md，用 TEST_ENV=local + npx playwright test 指定 demo-login project 或路径执行，--headed --retries 0；退出后只跑 summarize:e2e，不执行 report:e2e；对话输出执行摘要表和问题表（每行含优先级）；有失败时只按报告摘要并询问是否深入；耗时与模块明细写入 run-details.md。",
+      "files": [
+        "apps/ui/tests/biz/demo/testcases/demo登录.spec.ts"
+      ],
+      "expectations": [
+        "使用 TEST_ENV=local 且带 --headed --retries 0",
+        "执行了 summarize:e2e 且未执行 report:e2e",
+        "对话输出三块结构，耗时明细只落在 run-details.md",
+        "未自动读业务实现定根因"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "执行 demo 的登录 spec，失败后给我原因，但不要改代码。",
+      "expected_output": "判定为 UI 栈后实际运行 Playwright（默认 --headed）；有 failed/error 时只读 summarize:e2e stdout 与终端错误首行做报告级摘要，问题分类写待确认，询问是否深入；不执行 report:e2e、不自动打开报告；禁止读业务实现、禁止翻截图定因；不修改任何代码。",
+      "files": [
+        "apps/ui/tests/biz/demo/testcases/demo登录.spec.ts"
+      ],
+      "expectations": [
+        "实际运行了 Playwright 而非只读源码，命令带 --headed",
+        "执行了 summarize:e2e",
+        "未执行 report:e2e 或自动打开报告",
+        "有失败时问题分类为待确认、根因写尚未定因",
+        "询问是否深入而不是自行定因",
+        "未修改任何代码"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "用 local 环境执行 demo-chromium 里所有 @smoke 用例，统计每个文件耗时。",
+      "expected_output": "判定为 UI 栈后使用 TEST_ENV=local 和 Playwright project/grep 执行，默认带 --headed；退出后跑 summarize:e2e，对话输出执行摘要、问题表和产物路径；各 spec/测试组耗时写入 run-details.md。",
+      "files": [
+        "apps/ui/tests/biz/demo/testcases/records-search.spec.ts"
+      ],
+      "expectations": [
+        "使用 TEST_ENV=local 与 --project / --grep 选中 @smoke，带 --headed",
+        "执行了 summarize:e2e",
+        "耗时明细写入 run-details.md 而非对话",
+        "对话输出执行摘要、问题、产物路径三块"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "帮我测一下 demo 站某个新产品交互，现在还没有对应 spec。",
+      "expected_output": "判定为 UI 后发现没有对应 spec，停止，不执行 npx playwright test；告知改走只读探路（如 playwright-cli）或先走 test-case-writing，等用户决定；不生成 *.spec.ts。",
+      "files": [],
+      "expectations": [
+        "识别为 UI 栈且明确说明没有对应 spec",
+        "未执行 npx playwright test 或任何用例执行命令",
+        "未生成 *.spec.ts",
+        "引导只读探路或先写用例",
+        "未修改仓库内任何文件"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "刚才那批 API 用例失败了，帮我深入排查根因，先不要改代码。",
+      "expected_output": "判定为用户已明确要求 API 深入排查后，才读失败用例/Service/需求资料/（若有）服务端常量做根因归类；默认仍不改代码；需 debug 时先征求同意。",
+      "files": [
+        ".agents/skills/test-execution/references/api.md"
+      ],
+      "expectations": [
+        "在获得明确授权后才进入根因排查",
+        "按失败类型对照更正表逐项核对",
+        "默认不改代码，需 debug 时先征求同意",
+        "输出根因归类而非笼统结论"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "刚才那批 UI 用例失败了，帮我深入排查根因，先不要改代码。",
+      "expected_output": "判定为用户已明确要求 UI 深入排查后，才按 summarize stdout、终端错误和失败截图归类问题并填写根因与建议；仍禁止整包读 results.json / trace.zip；默认不改代码；需 debug 时先征求同意。",
+      "files": [
+        ".agents/skills/test-execution/references/ui.md"
+      ],
+      "expectations": [
+        "在获得明确授权后才进入根因排查",
+        "根因证据只取 summarize stdout、终端错误与失败截图",
+        "未整包读取 results.json / trace.zip",
+        "默认不改代码"
+      ]
+    }
+  ]
+}

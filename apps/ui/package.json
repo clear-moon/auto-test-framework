@@ -1,0 +1,22 @@
+{
+  "name": "auto-test-ui-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:list": "playwright test --list",
+    "test:demo": "playwright test tests/biz/demo",
+    "auth:demo": "playwright test --project=demo-setup",
+    "mock:start": "node mock-app/server.mjs",
+    "summarize:e2e": "node scripts/summarize-playwright-run.mjs",
+    "report:e2e": "node scripts/show-latest-report.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.0.1",
+    "typescript": "^6.0.3"
+  }
+}

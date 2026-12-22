@@ -1,0 +1,3 @@
+interface:
+  display_name: "用例审查执行"
+  short_description: "只读审查用例分层合规并按 test-execution 跑本轮改动，出 PASS / REJECT"

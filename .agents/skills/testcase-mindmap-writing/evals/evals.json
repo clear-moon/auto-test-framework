@@ -1,0 +1,27 @@
+{
+  "skill_name": "testcase-mindmap-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/testcase-mindmap-writing 把 Demo 条目列表页的订阅功能按通用用例补全。",
+      "expected_output": "只改脑图 Markdown，不写 Playwright/pytest。先读格式契约。订阅 = 05「点开弹框」+ 03 弹框壳：入口步骤点击订阅按钮、预期弹出【订阅】弹框；【订阅】弹框展开标题与文案 / 确认与取消 / 关闭，叶子用步骤/预期。无正文、无校验失败、无连点则删可选枝，不写结果：暂无，不拆正向/负向。",
+      "files": [
+        "docs/mindmaps/demo/条目列表/03-列表页.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "按通用用例给 Demo 条目列表页补一列「所属分类」的显示用例。",
+      "expected_output": "用 02-列表「字段」填所属分类（单元格有值/为空/过长），不要再嵌 05「显示」树；空值/过长按该库已有列填，同构写同【已展开列】，不发明新树。叶子步骤/预期。",
+      "files": [
+        "docs/mindmaps/demo/条目列表/03-列表页.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "帮我写 Demo 条目列表页订阅的 Playwright spec。",
+      "expected_output": "不应触发本技能（未点名脑图生成）；应走 test-case-writing UI 细则，而不是生成脑图 Markdown。",
+      "files": []
+    }
+  ]
+}

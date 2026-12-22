@@ -1,0 +1,33 @@
+# 全局配置模板：全部凭据仅通过环境变量注入，禁止写入真实值。
+# 对应环境变量未设置时相关能力（通知 / 云存储 / 外部平台）应自行跳过。
+
+apifox:
+  api_key: "${APIFOX_API_KEY}"
+
+# 测试结果通知
+notice:
+  wechatwork:
+    webhook:
+      url: "${WECHATWORK_WEBHOOK_URL}"
+
+# 云存储（示例）
+cloud:
+  tencent:
+    access_management:
+      secret_id: "${TENCENT_SECRET_ID}"
+      secret_key: "${TENCENT_SECRET_KEY}"
+    oss:
+      region: "${TENCENT_OSS_REGION}"
+      bucket_name: "${TENCENT_OSS_BUCKET}"
+
+# Playwright 通用浏览器参数
+playwright:
+  trace_remote_url: "${PLAYWRIGHT_TRACE_URL}"
+  browser_context_args:
+    viewport: # px
+      width: 1440
+      height: 900
+    record_video_size: # px
+      width: 1440
+      height: 900
+    set_default_timeout: 30000 # ms

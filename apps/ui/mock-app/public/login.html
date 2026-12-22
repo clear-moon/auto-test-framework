@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo 登录</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #f3f5f8;
+        color: #1f2937;
+      }
+      .card {
+        width: 340px;
+        padding: 28px;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+      }
+      .hint {
+        margin: 0 0 20px;
+        font-size: 13px;
+        color: #6b7280;
+      }
+      label {
+        display: block;
+        margin: 12px 0 6px;
+        font-size: 13px;
+        color: #374151;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 9px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      button {
+        width: 100%;
+        margin-top: 18px;
+        padding: 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .error {
+        margin: 12px 0 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #fef2f2;
+        color: #b91c1c;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Demo 登录</h1>
+      <p class="hint">本地 mock 演示站点，使用合成账号。</p>
+      <form id="login-form" novalidate>
+        <label for="username">账号</label>
+        <input id="username" name="username" autocomplete="username" required />
+        <label for="password">密码</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+        <p class="error" data-testid="login-error" role="alert" hidden></p>
+        <button type="submit" data-testid="login-submit">登录</button>
+      </form>
+    </main>
+    <script>
+      /** 提交登录表单并处理成功跳转或错误展示。 */
+      async function submitLogin(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const errorBox = document.querySelector('[data-testid="login-error"]');
+        const submitButton = document.querySelector('[data-testid="login-submit"]');
+        errorBox.hidden = true;
+        errorBox.textContent = '';
+        submitButton.disabled = true;
+        try {
+          const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: form.username.value.trim(),
+              password: form.password.value
+            })
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (response.ok && payload.ok) {
+            window.location.assign('/records');
+            return;
+          }
+          errorBox.textContent = payload.message || '登录失败';
+          errorBox.hidden = false;
+        } catch {
+          errorBox.textContent = '网络异常，请稍后重试';
+          errorBox.hidden = false;
+        } finally {
+          submitButton.disabled = false;
+        }
+      }
+
+      document.getElementById('login-form').addEventListener('submit', submitLogin);
+    </script>
+  </body>
+</html>

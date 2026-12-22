@@ -1,0 +1,9 @@
+# API Client 代码生成配置示例
+# spec_path 指向 OpenAPI JSON（schema 文件不入库，由使用者自行放置）
+# 生成命令：python -m maker.run generate-client -b demo
+
+bizs:
+  demo:
+    description: "Demo 业务线（示例配置）"
+    spec_path: "apps/api/maker/specs/demo/demo.openapi.json"
+    client_output_dir: "tests/biz/demo/api/generated"

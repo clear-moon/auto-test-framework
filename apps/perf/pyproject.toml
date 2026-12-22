@@ -1,0 +1,20 @@
+[project]
+name = "auto-test-perf"
+version = "0.1.0"
+description = "Locust 性能测试学习项目：自带靶机、阶梯加压脚本与指标判读工具"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "locust>=2.32.0",
+    "uvicorn>=0.34.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["server"]
+
+[tool.ruff]
+line-length = 120

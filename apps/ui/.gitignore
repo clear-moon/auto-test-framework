@@ -1,0 +1,8 @@
+# UI 专属规则（通用规则见仓库根 .gitignore）
+.playwright/
+playwright/.auth/
+test-results-*/
+playwright-report/
+
+# playwright-cli: 根目录仅运行时产物
+.playwright-cli/*

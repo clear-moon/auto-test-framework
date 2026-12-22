@@ -1,0 +1,36 @@
+# MySQL 配置模板：复制为 mysql.yaml 后按实际环境填写。
+# 真实账密请通过环境变量注入，禁止把真实值提交进仓库。
+defaults:
+  charset: "utf8mb4"
+  auto_commit: true
+  connect_timeout: 30
+  pool_config:
+    maxconnections: 10
+    mincached: 2
+    maxcached: 5
+    blocking: true
+    reset: true
+    ping: 1
+
+# 扁平连接注册表，顶层 key 即连接名。
+connections:
+  demo_db_local:
+    host: "${MYSQL_HOST:-127.0.0.1}"
+    port: 3306
+    user: "${MYSQL_USER:-demo}"
+    password: "${MYSQL_PASSWORD:-demo}"
+    db: "demo"
+
+  demo_db_test:
+    host: "${MYSQL_HOST:-127.0.0.1}"
+    port: 3306
+    user: "${MYSQL_USER:-demo}"
+    password: "${MYSQL_PASSWORD:-demo}"
+    db: "demo"
+
+# 逻辑库名 -> 环境 -> connections 中的物理连接 key
+logical:
+  demo_db:
+    dev: demo_db_local
+    local: demo_db_local
+    test: demo_db_test

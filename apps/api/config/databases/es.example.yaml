@@ -1,0 +1,27 @@
+# Elasticsearch 配置模板：复制为 es.yaml 后按实际环境填写。
+# 真实账密请通过环境变量注入，禁止把真实值提交进仓库。
+defaults:
+  verify_certs: false
+
+connections:
+  demo_es_test:
+    es_version: 8
+    hosts:
+      - "http://${ES_HOST:-127.0.0.1}:9200"
+    username: "${ES_USERNAME:-elastic}"
+    password: "${ES_PASSWORD:-demo}"
+    verify_certs: false
+
+  demo_es_local:
+    es_version: 8
+    hosts:
+      - "http://${ES_HOST:-127.0.0.1}:9200"
+    username: "${ES_USERNAME:-elastic}"
+    password: "${ES_PASSWORD:-demo}"
+    verify_certs: false
+
+# 逻辑连接名 -> 环境 -> 物理连接 key
+logical:
+  demo_es:
+    local: demo_es_local
+    test: demo_es_test

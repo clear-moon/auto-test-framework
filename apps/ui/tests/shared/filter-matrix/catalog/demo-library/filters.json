@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "library": "demo-library",
+  "capabilities": {
+    "precise": true
+  },
+  "fields": [
+    {
+      "label": "关键词",
+      "fieldId": "keyword",
+      "group": "基础搜索",
+      "type": "text"
+    },
+    {
+      "label": "状态",
+      "fieldId": "status",
+      "group": "基础搜索",
+      "type": "enum",
+      "mode": "multiple"
+    },
+    {
+      "label": "创建日期",
+      "fieldId": "created_at",
+      "group": "基础搜索",
+      "type": "dateRange"
+    },
+    {
+      "label": "金额",
+      "fieldId": "amount",
+      "group": "基础搜索",
+      "type": "numberRange"
+    }
+  ]
+}

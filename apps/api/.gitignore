@@ -1,0 +1,30 @@
+# API 专属规则（通用规则见仓库根 .gitignore）
+# Python 缓存 / 虚拟环境 / 构建产物
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+
+# 运行产物（仓库根 .artifacts 统一收口）
+.artifacts/
+
+build/*
+dist/*
+*.local
+.python-version
+.coverage
+reports/
+
+# 环境变量文件（含密钥，勿提交；行尾不能写注释，否则规则失效）
+.env
+
+# maker 生成物不入库：clone 后执行 python -m maker.run generate-client 本地生成
+tests/biz/*/api/generated/
+tests/biz/*/generated/
+sample_*.json
+generated_*.json
+
+# 本地临时与页面录制产物只应落在 apps/ui，防误提交
+.playwright-cli/

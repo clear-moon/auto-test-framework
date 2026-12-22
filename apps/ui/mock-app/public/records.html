@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo 记录</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #f3f5f8;
+        color: #1f2937;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 28px;
+        background: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .topbar h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .user-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .content {
+        max-width: 960px;
+        margin: 24px auto;
+        padding: 0 20px;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 16px;
+        padding: 16px;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        color: #374151;
+      }
+      input,
+      select {
+        padding: 8px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 14px;
+        min-width: 140px;
+      }
+      button {
+        padding: 8px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background: #ffffff;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      #search-btn,
+      #create-save {
+        border-color: #2563eb;
+        background: #2563eb;
+        color: #ffffff;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-left: auto;
+      }
+      .summary {
+        margin: 16px 0 8px;
+        font-size: 13px;
+        color: #6b7280;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+        font-size: 14px;
+      }
+      th {
+        background: #f9fafb;
+        color: #4b5563;
+        font-weight: 600;
+      }
+      table[data-state='loading'] {
+        opacity: 0.55;
+      }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(15, 23, 42, 0.35);
+      }
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+      .modal {
+        width: 360px;
+        padding: 24px;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 18px 48px rgba(15, 23, 42, 0.2);
+      }
+      .modal h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      .modal label {
+        display: block;
+        margin: 12px 0 6px;
+        font-size: 13px;
+        color: #374151;
+      }
+      .modal input,
+      .modal select {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .error {
+        margin: 12px 0 0;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #fef2f2;
+        color: #b91c1c;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>演示记录</h1>
+      <div class="user-bar">
+        <span data-testid="current-user"></span>
+        <button type="button" data-testid="logout">退出登录</button>
+      </div>
+    </header>
+    <main class="content">
+      <section class="filters" aria-label="检索条件">
+        <div class="field">
+          <label for="keyword">关键词</label>
+          <input id="keyword" data-testid="keyword" placeholder="按标题筛选" />
+        </div>
+        <div class="field">
+          <label for="status">状态</label>
+          <select id="status" data-testid="status">
+            <option value="all">全部</option>
+            <option value="active">启用</option>
+            <option value="archived">已归档</option>
+            <option value="draft">草稿</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="button" data-testid="reset">重置</button>
+          <button type="button" data-testid="search">搜索</button>
+          <button type="button" data-testid="create">新建记录</button>
+        </div>
+      </section>
+      <p class="summary">共 <span data-testid="record-total">0</span> 条</p>
+      <table data-testid="records-table" data-state="loading">
+        <thead>
+          <tr>
+            <th>标题</th>
+            <th>分类</th>
+            <th>状态</th>
+            <th>负责人</th>
+          </tr>
+        </thead>
+        <tbody id="records-body"></tbody>
+      </table>
+    </main>
+
+    <div class="modal-backdrop" id="create-modal" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="新建记录"
+        data-testid="create-dialog"
+      >
+        <h2>新建记录</h2>
+        <label for="create-title">标题</label>
+        <input id="create-title" data-testid="create-title" />
+        <label for="create-category">分类</label>
+        <select id="create-category" data-testid="create-category">
+          <option value="文档">文档</option>
+          <option value="报表">报表</option>
+          <option value="素材">素材</option>
+        </select>
+        <label for="create-owner">负责人</label>
+        <input id="create-owner" data-testid="create-owner" />
+        <p class="error" data-testid="create-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" data-testid="create-cancel">取消</button>
+          <button type="button" data-testid="create-save">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const STATUS_LABELS = { active: '启用', archived: '已归档', draft: '草稿' };
+      const table = document.querySelector('[data-testid="records-table"]');
+      const tbody = document.getElementById('records-body');
+      const totalLabel = document.querySelector('[data-testid="record-total"]');
+      const keywordInput = document.getElementById('keyword');
+      const statusSelect = document.getElementById('status');
+      const createModal = document.getElementById('create-modal');
+      const createTitle = document.getElementById('create-title');
+      const createCategory = document.getElementById('create-category');
+      const createOwner = document.getElementById('create-owner');
+      const createError = document.querySelector('[data-testid="create-error"]');
+      const createSave = document.querySelector('[data-testid="create-save"]');
+      let currentUser = null;
+
+      /** 请求 JSON 接口；未登录时跳转登录页。 */
+      async function requestJson(url, options) {
+        const response = await fetch(url, options);
+        if (response.status === 401) {
+          window.location.assign('/login');
+          throw new Error('UNAUTHENTICATED');
+        }
+        return response;
+      }
+
+      /** 渲染记录行或空态。 */
+      function renderRows(items) {
+        tbody.innerHTML = '';
+        if (items.length === 0) {
+          const row = document.createElement('tr');
+          row.dataset.testid = 'empty-row';
+          const cell = document.createElement('td');
+          cell.colSpan = 4;
+          cell.textContent = '暂无数据';
+          row.appendChild(cell);
+          tbody.appendChild(row);
+          return;
+        }
+        for (const item of items) {
+          const row = document.createElement('tr');
+          row.dataset.testid = 'record-row';
+          row.dataset.recordId = item.id;
+          const columns = [
+            ['record-title', item.title],
+            ['record-category', item.category],
+            ['record-status', STATUS_LABELS[item.status] || item.status],
+            ['record-owner', item.owner]
+          ];
+          for (const [testId, text] of columns) {
+            const cell = document.createElement('td');
+            cell.dataset.testid = testId;
+            cell.textContent = text;
+            row.appendChild(cell);
+          }
+          tbody.appendChild(row);
+        }
+      }
+
+      /** 按当前筛选条件加载记录列表。 */
+      async function loadRecords() {
+        table.dataset.state = 'loading';
+        const params = new URLSearchParams();
+        const keyword = keywordInput.value.trim();
+        if (keyword) {
+          params.set('keyword', keyword);
+        }
+        if (statusSelect.value && statusSelect.value !== 'all') {
+          params.set('status', statusSelect.value);
+        }
+        try {
+          const response = await requestJson(`/api/records?${params.toString()}`);
+          const payload = await response.json();
+          renderRows(payload.items || []);
+          totalLabel.textContent = String(payload.total ?? 0);
+          table.dataset.state = 'ready';
+        } catch (error) {
+          if (error && error.message === 'UNAUTHENTICATED') {
+            return;
+          }
+          renderRows([]);
+          totalLabel.textContent = '0';
+          table.dataset.state = 'ready';
+        }
+      }
+
+      /** 打开新建记录弹层并复位表单。 */
+      function openCreateDialog() {
+        createTitle.value = '';
+        createCategory.value = '文档';
+        createOwner.value = currentUser ? currentUser.displayName : '';
+        createError.hidden = true;
+        createError.textContent = '';
+        createModal.hidden = false;
+        createTitle.focus();
+      }
+
+      /** 关闭新建记录弹层。 */
+      function closeCreateDialog() {
+        createModal.hidden = true;
+      }
+
+      /** 提交新建记录并刷新列表。 */
+      async function submitCreate() {
+        const title = createTitle.value.trim();
+        createError.hidden = true;
+        createError.textContent = '';
+        if (!title) {
+          createError.textContent = '标题不能为空';
+          createError.hidden = false;
+          return;
+        }
+        createSave.disabled = true;
+        try {
+          const response = await requestJson('/api/records', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              title,
+              category: createCategory.value,
+              owner: createOwner.value.trim()
+            })
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok || !payload.ok) {
+            createError.textContent = payload.message || '保存失败';
+            createError.hidden = false;
+            return;
+          }
+          closeCreateDialog();
+          await loadRecords();
+        } catch (error) {
+          if (error && error.message === 'UNAUTHENTICATED') {
+            return;
+          }
+          createError.textContent = '网络异常，请稍后重试';
+          createError.hidden = false;
+        } finally {
+          createSave.disabled = false;
+        }
+      }
+
+      /** 退出登录并跳转登录页。 */
+      async function logout() {
+        try {
+          await fetch('/api/auth/logout', { method: 'POST' });
+        } finally {
+          window.location.assign('/login');
+        }
+      }
+
+      /** 页面初始化：读取当前用户并加载列表。 */
+      async function bootstrap() {
+        try {
+          const response = await requestJson('/api/auth/me');
+          const payload = await response.json();
+          currentUser = payload.user;
+          document.querySelector('[data-testid="current-user"]').textContent =
+            payload.user.displayName;
+        } catch {
+          return;
+        }
+        await loadRecords();
+      }
+
+      document.querySelector('[data-testid="search"]').addEventListener('click', loadRecords);
+      document.querySelector('[data-testid="reset"]').addEventListener('click', () => {
+        keywordInput.value = '';
+        statusSelect.value = 'all';
+        loadRecords();
+      });
+      document.querySelector('[data-testid="create"]').addEventListener('click', openCreateDialog);
+      document.querySelector('[data-testid="create-cancel"]').addEventListener('click', closeCreateDialog);
+      createSave.addEventListener('click', submitCreate);
+      document.querySelector('[data-testid="logout"]').addEventListener('click', logout);
+      bootstrap();
+    </script>
+  </body>
+</html>

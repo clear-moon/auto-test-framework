@@ -1,0 +1,10 @@
+# 共享环境配置模板（非真实环境）。
+# local：本地 mock server；dev/test 为占位配置。
+dev:
+  base_url: ""
+
+local:
+  base_url: "http://127.0.0.1:8765"
+
+test:
+  base_url: "https://demo.example.com"

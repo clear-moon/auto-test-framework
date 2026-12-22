@@ -1,0 +1,10 @@
+# 命名测试计划示例：python -m runner --plan demo-smoke
+# runner 读取 plans/<name>.yaml，把 paths 交给 pytest 执行。
+description: Demo 冒烟计划（全部 tests/biz/demo 下的 smoke 标记用例）
+env: local
+n: 1
+paths:
+  - tests/biz/demo/testcases
+extra:
+  - -m
+  - smoke

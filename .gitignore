@@ -1,0 +1,48 @@
+# 环境变量（保留模板）
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.venv/
+venv/
+
+# 运行日志与报告
+logs/
+report/
+result/
+*.log
+
+# 运行产物统一收口
+.artifacts/
+
+# Node.js / Playwright
+node_modules/
+playwright/.auth/
+playwright-report/
+playwright-runs/
+test-results/
+database-smoke-runs/
+.playwright-cli/
+.playwright-mcp/
+allure-results/
+
+# 数据库与本地数据
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+
+# 本地草稿与编辑器状态
+.scratch/
+.idea/
+.vscode/
+.DS_Store
+tmp_capture/

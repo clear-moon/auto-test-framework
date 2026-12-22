@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "library": "demo-library",
+  "name": "Demo 数据列表",
+  "status": "active",
+  "source": {
+    "kind": "demo",
+    "path": "mock-app"
+  }
+}

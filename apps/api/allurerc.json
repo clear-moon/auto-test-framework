@@ -1,0 +1,14 @@
+{
+  "name": "Auto Test Demo Report",
+  "output": "../../.artifacts/api/report/allure/allure-report",
+  "historyPath": "../../.artifacts/api/report/allure/history.jsonl",
+  "plugins": {
+    "awesome": {
+      "options": {
+        "singleFile": true,
+        "reportLanguage": "zh",
+        "groupBy": ["epic", "feature", "story"]
+      }
+    }
+  }
+}

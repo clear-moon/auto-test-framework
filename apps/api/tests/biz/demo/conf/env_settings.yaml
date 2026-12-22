@@ -1,0 +1,19 @@
+# Demo 业务线环境配置（模板）：local / test 均指向本地 mock server。
+# 账号 / 密码 / token 均为合成演示值，真实项目请改为环境变量注入。
+dev:
+  # 故意不配置 api_base_url：用于演示预检 CONFIG_MISSING（预检门禁用例）
+  base_url: ""
+
+local:
+  api_base_url: "http://127.0.0.1:8765"
+  access_token: ""
+  account_config:
+    account: "demo"
+    password: "demo"
+
+test:
+  api_base_url: "http://127.0.0.1:8765"
+  access_token: ""
+  account_config:
+    account: "demo"
+    password: "demo"
